@@ -10,9 +10,19 @@
         <servlet-class>nihvostain.labweb2.ControllerServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>areaCheckServlet</servlet-name>
+        <servlet-class>nihvostain.labweb2.AreaCheckServlet</servlet-class>
+    </servlet>
+
     <servlet-mapping>
         <servlet-name>controllerServlet</servlet-name>
         <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>areaCheckServlet</servlet-name>
+        <url-pattern>/areaCheck</url-pattern>
     </servlet-mapping>
 
 </web-app>

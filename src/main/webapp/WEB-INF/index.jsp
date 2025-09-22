@@ -167,6 +167,7 @@
                 <form method="get"  id="mainForm">
 
                     <div>
+                        <input type="hidden" name="x" id="hiddenX">
                         <label>Выберите X:</label>
                         <div class="x-buttons">
                             <button type="button" class="x-button" data-value="-2">-2</button>
@@ -229,6 +230,7 @@
     const submitButton = document.getElementById('submitButton');
     const form = document.getElementById('mainForm');
     const clearButton = document.getElementById('clearButton');
+    const xHidden = document.getElementById('hiddenX');
 
     function checkX() {
         const selectedButton = xButtons.querySelector('.x-button.selected');
@@ -305,6 +307,7 @@
 
     xButtons.addEventListener('click', function(event) {
         event.target.classList.add('selected');
+        xHidden.value = event.target.dataset.value;
         xButtons.querySelectorAll('.x-button').forEach(btn => {
             if (btn !== event.target) {
                 btn.classList.remove('selected');
