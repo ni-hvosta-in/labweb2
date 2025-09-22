@@ -394,8 +394,9 @@
         const svg = document.getElementById("graph");
         svg.innerHTML = '';  // очистка SVG
 
-        const centerX = 100, centerY = 100, scale = 40; // расстояние между метками = 40px
-
+        const scale = 40; // расстояние между метками = 40px
+        const centerX = svg.clientWidth/2;
+        const centerY = svg.clientHeight/2;
         function createLine(x1,y1,x2,y2,stroke="black") {
             const line = document.createElementNS("http://www.w3.org/2000/svg","line");
             line.setAttribute("x1",x1); line.setAttribute("y1",y1);
@@ -437,13 +438,15 @@
         svg.appendChild(rect);
 
         const tri = document.createElementNS("http://www.w3.org/2000/svg","polygon");
-        tri.setAttribute("points", `${centerX},${centerY} ${centerX+40},${centerY} ${centerX},${centerY-80}`);
+        tri.setAttribute("points",
+            `\${centerX},\${centerY} \${centerX+40},\${centerY} \${centerX},\${centerY-80}`
+        );
         tri.setAttribute("fill","rgba(0,150,255,0.6)");
         tri.setAttribute("stroke","blue");
         svg.appendChild(tri);
 
         const arc = document.createElementNS("http://www.w3.org/2000/svg","path");
-        arc.setAttribute("d", `M ${centerX},${centerY+40} A 40 40 0 0 0 ${centerX + 40},${centerY} L ${centerX},${centerY} Z`);
+        arc.setAttribute("d", `M \${centerX},\${centerY+40} A 40 40 0 0 0 \${centerX + 40},\${centerY} L \${centerX},\${centerY} Z`);
         arc.setAttribute("fill","rgba(0,150,255,0.6)");
         arc.setAttribute("stroke","blue");
         svg.appendChild(arc);
