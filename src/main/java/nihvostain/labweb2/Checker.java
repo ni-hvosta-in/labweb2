@@ -16,7 +16,7 @@ public class Checker {
             x = Float.parseFloat(data.get("x"));
             y = Float.parseFloat(data.get("y"));
             r = Float.parseFloat(data.get("r"));
-            return (-2 <= x && x <= 2) && (-5 <= y && y <= 5) && (1 <= r && r <= 5);
+            return (-2 <= x && x <= 2) && (-3 <= y && y <= 3) && (1 <= r && r <= 4);
         } catch (NumberFormatException e) {
             return false;
         }
@@ -24,8 +24,8 @@ public class Checker {
 
     public boolean inZone() {
         return (x >= -r/2f && y <= r && x <= 0 && y >= 0) ||
-                (x <= r && y >= x/2f - r/2f && x >= 0 && y <= 0) ||
-                (x * x + y * y <= r*r && x <= 0 && y <= 0);
+                (y <= -2*x + r && x >= 0 && y >= 0) ||
+                (x * x + y * y <= r*r/4f && x >= 0 && y <= 0);
     }
 
     public static HashMap<String, String> parse(String rowData) throws ArrayIndexOutOfBoundsException {
