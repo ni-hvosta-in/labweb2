@@ -22,10 +22,11 @@ public class ControllerServlet extends HttpServlet {
         System.out.println("Method: " + request.getMethod());
         System.out.println("URL: " + request.getRequestURL());
         System.out.println("Query String: " + request.getQueryString());
-
+        long startTime = System.nanoTime();
         if (request.getQueryString() != null) {
             HashMap<String, String> data = Checker.parse(request.getQueryString());
             if (data.keySet().equals(keys)) {
+                request.setAttribute("startTime", startTime);
                 RequestDispatcher rd = request.getRequestDispatcher("/areaCheck");
                 rd.forward(request, response);
             }

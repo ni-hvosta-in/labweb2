@@ -2,6 +2,8 @@ package nihvostain.labweb2;
 
 import java.io.*;
 import java.security.Key;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 
 import jakarta.servlet.RequestDispatcher;
@@ -20,44 +22,27 @@ public class AreaCheckServlet extends HttpServlet {
 
         data = Checker.parse(request.getQueryString());
         Checker checker = new Checker(data);
-        response.setContentType("text/html");
+        response.setContentType("application/json");
         PrintWriter out = response.getWriter();
-        out.println("<html>");
-        out.println("<head>");
-        out.println("<title>Area Check</title>");
-        out.println("</head>");
-
         if (checker.isValid()) {
+            response.setStatus(HttpServletResponse.SC_OK);
 
+            long elapsedTime;
+            Object attr = request.getAttribute("startTime");
+            if (attr instanceof Long) {
+                long start = (Long) attr;
+                elapsedTime = System.nanoTime() - start;
+            } else {
+                elapsedTime = -1;
+            }
 
-            out.println("""
-                <body>
-                    <table>
-                        <tr>
-                             <th>X</th>
-                             <th>Y</th>
-                             <th>R</th>
-                             <th>Is HIT?</th>
-                        </tr>
-                        <tr>
-                            <td>%.2f</td>
-                            <td>%.2f</td>
-                            <td>%.2f</td>
-                            <td>%b</td>
-                        </tr>
-                    </table>
-                    <a href=/labweb2-1.0-SNAPSHOT/>NEW REQUEST</a>
-                </body>
-                </html>
-                """.formatted(checker.getX(), checker.getY(), checker.getR(), checker.inZone()));
+            out.print(JSONResponse.GOOD.getResponse().formatted(checker.inZone(),
+                    ZonedDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), elapsedTime/1000));
         } else {
-            out.println("<body>");
-            out.println("<h1>Error in Data</h1>");
-            out.println("<a href=\"/labweb2-1.0-SNAPSHOT/\">Новый запрос</a>");
-            out.println("</body>");
-            out.println("</html>");
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JSONResponse.BAD.getResponse().formatted(data));
         }
-
+        out.flush();
     }
 
     public void destroy() {
