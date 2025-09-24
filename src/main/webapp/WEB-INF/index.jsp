@@ -184,7 +184,7 @@
 
                     <div>
                         <label for = "inputY">Введите Y:</label>
-                        <input type="text" name="y" placeholder="{-5..5}" id="inputY">
+                        <input type="text" name="y" placeholder="{-3..3}" id="inputY">
                     </div>
 
                     <div>
@@ -245,7 +245,7 @@
 
     function checkY() {
         const value = yInput.value;
-        const isValid = /^-?\d+(\.\d+)?$/.test(value) && parseFloat(value) >= -5 && parseFloat(value) <= 5;
+        const isValid = /^-?\d+(\.\d+)?$/.test(value) && parseFloat(value) >= -3 && parseFloat(value) <= 3;
 
         if (!isValid) {
             yInput.classList.add('error');
@@ -345,23 +345,23 @@
                     if (answer){
                         newRow = `
                                 <tr>
-                                    <td>${x}</td>
-                                    <td>${y}</td>
-                                    <td>${r}</td>
+                                    <td>\${x}</td>
+                                    <td>\${y}</td>
+                                    <td>\${r}</td>
                                     <td>Попал✅</td>
-                                    <td>${now}</td>
-                                    <td>${workTime} μs</td>
+                                    <td>\${now}</td>
+                                    <td>\${workTime} μs</td>
                                 </tr>
                             `;
                     } else {
                         newRow = `
                                 <tr>
-                                    <td>${x}</td>
-                                    <td>${y}</td>
-                                    <td>${r}</td>
+                                    <td>\${x}</td>
+                                    <td>\${y}</td>
+                                    <td>\${r}</td>
                                     <td>Промазал❌</td>
-                                    <td>${now}</td>
-                                    <td>${workTime} μs</td>
+                                    <td>\${now}</td>
+                                    <td>\${workTime} μs</td>
                                 </tr>
                             `;
                     }
