@@ -1,4 +1,4 @@
-package nihvostain.labweb2;
+package nihvostain.labweb2.servlets;
 
 import java.io.*;
 import java.util.HashMap;
@@ -7,7 +7,7 @@ import java.util.Set;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
-import jakarta.servlet.annotation.*;
+import nihvostain.labweb2.Checker;
 
 public class ControllerServlet extends HttpServlet {
     private String message;

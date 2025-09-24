@@ -7,12 +7,12 @@
 
     <servlet>
         <servlet-name>controllerServlet</servlet-name>
-        <servlet-class>nihvostain.labweb2.ControllerServlet</servlet-class>
+        <servlet-class>nihvostain.labweb2.servlets.ControllerServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>areaCheckServlet</servlet-name>
-        <servlet-class>nihvostain.labweb2.AreaCheckServlet</servlet-class>
+        <servlet-class>nihvostain.labweb2.servlets.AreaCheckServlet</servlet-class>
     </servlet>
 
     <servlet-mapping>

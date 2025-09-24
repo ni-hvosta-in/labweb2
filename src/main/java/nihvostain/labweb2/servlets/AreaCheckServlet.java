@@ -1,15 +1,15 @@
-package nihvostain.labweb2;
+package nihvostain.labweb2.servlets;
 
 import java.io.*;
-import java.security.Key;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
-import jakarta.servlet.annotation.*;
+import nihvostain.labweb2.Checker;
+import nihvostain.labweb2.JSONResponse;
+import nihvostain.labweb2.Point;
 
 public class AreaCheckServlet extends HttpServlet {
     private String message;
@@ -36,8 +36,9 @@ public class AreaCheckServlet extends HttpServlet {
                 elapsedTime = -1;
             }
 
-            out.print(JSONResponse.GOOD.getResponse().formatted(checker.inZone(),
-                    ZonedDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), elapsedTime/1000));
+            Point point = new Point(checker.getX(), checker.getY(), checker.getR(), checker.inZone(), elapsedTime/1000);
+            System.out.println(point);
+            out.print(point);
         } else {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             out.print(JSONResponse.BAD.getResponse().formatted(data));
