@@ -211,9 +211,34 @@
             <th>Текущее время</th>
             <th>Время работы</th>
         </tr>
-
         <tbody id="resultsBody">
+        <%
+            java.util.List<nihvostain.labweb2.Point> points =
+                    (java.util.List<nihvostain.labweb2.Point>) application.getAttribute("points");
+
+            if (points != null && !points.isEmpty()) {
+                for (nihvostain.labweb2.Point p : points) {
+        %>
+        <tr>
+            <td><%= p.getX() %></td>
+            <td><%= p.getY() %></td>
+            <td><%= p.getR() %></td>
+            <td><%= p.isHit() ? "Да" : "Нет" %></td>
+            <td><%= p.getNow() %></td>
+            <td><%= p.getElapsedTime() %></td>
+        </tr>
+        <%
+            }
+        } else {
+        %>
+        <tr>
+            <td colspan="6">Нет данных</td>
+        </tr>
+        <%
+            }
+        %>
         </tbody>
+
     </table>
 </div>
 <script>
