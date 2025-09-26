@@ -1,4 +1,4 @@
-package nihvostain.labweb2;
+package nihvostain.labweb2.utility;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

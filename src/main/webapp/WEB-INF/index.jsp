@@ -1,3 +1,7 @@
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="nihvostain.labweb2.utility.Point" %>
+<%@ page import="nihvostain.labweb2.utility.FormatHelper" %>
+<%@ page import="java.util.Collections" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="ru">
@@ -212,31 +216,28 @@
             <th>Время работы</th>
         </tr>
         <tbody id="resultsBody">
-        <%
-            java.util.List<nihvostain.labweb2.Point> points =
-                    (java.util.List<nihvostain.labweb2.Point>) application.getAttribute("points");
+            <%
+                ArrayList<Point> points =  (ArrayList<Point>) application.getAttribute("points");
 
-            if (points != null && !points.isEmpty()) {
-                for (nihvostain.labweb2.Point p : points) {
-        %>
-        <tr>
-            <td><%= p.getX() %></td>
-            <td><%= p.getY() %></td>
-            <td><%= p.getR() %></td>
-            <td><%= p.isHit() ? "Да" : "Нет" %></td>
-            <td><%= p.getNow() %></td>
-            <td><%= p.getElapsedTime() %></td>
-        </tr>
-        <%
-            }
-        } else {
-        %>
-        <tr>
-            <td colspan="6">Нет данных</td>
-        </tr>
-        <%
-            }
-        %>
+                for (int i = points.size()-1; i >= 0; i--){
+                    Point p = points.get(i);
+                    String isHit = "";
+                    if (p.isHit()){
+                        isHit = "Попал✅";
+                    } else {
+                        isHit = "Промазал❌";
+                    }
+            %>
+            <tr>
+                <td><%=FormatHelper.formatDouble(p.getX())%></td>
+                <td><%=FormatHelper.formatDouble(p.getY())%></td>
+                <td><%=FormatHelper.formatDouble(p.getR())%></td>
+                <td><%=isHit%></td>
+                <td><%=p.getNow()%></td>
+                <td><%=p.getElapsedTime() + " μs"%></td>
+            </tr>
+            <% }%>
+
         </tbody>
 
     </table>

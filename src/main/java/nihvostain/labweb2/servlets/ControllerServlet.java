@@ -3,15 +3,14 @@ package nihvostain.labweb2.servlets;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Set;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
-import nihvostain.labweb2.Checker;
-import nihvostain.labweb2.Point;
+import nihvostain.labweb2.utility.Checker;
+import nihvostain.labweb2.utility.Point;
 
 public class ControllerServlet extends HttpServlet {
     private String message;

@@ -1,4 +1,4 @@
-package nihvostain.labweb2;
+package nihvostain.labweb2.utility;
 
 public enum JSONResponse {
     GOOD ("""
