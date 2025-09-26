@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лаба 1</title>
+    <title>lab2web</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
@@ -355,13 +355,14 @@
 
                     console.log("Успешный ответ:", response);
 
+
                     let data = response;
                     const x = formData.get('x');
                     const y = formData.get('y');
                     const r = formData.get('r');
-                    const answer = data.answer;
-                    const workTime = data.workTimeMicros;
-                    const now = data.currentTime;
+                    const answer = data.hit;
+                    const workTime = data.elapsedTime;
+                    const now = data.now;
                     const resultsBody = document.getElementById('resultsBody');
                     const svg = document.getElementById("graph");
 
