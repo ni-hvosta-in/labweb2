@@ -428,6 +428,7 @@
        const r = parseFloat(rInput.value);
        if (!isNaN(r)) {
            console.log(x * r / (2 * scale), y * r / (2 * scale), r);
+
        } else {
            toastr.error('Невозможно определить координаты точки, так как не введен R')
        }
