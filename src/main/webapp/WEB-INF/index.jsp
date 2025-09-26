@@ -257,6 +257,9 @@
     const form = document.getElementById('mainForm');
     const clearButton = document.getElementById('clearButton');
     const xHidden = document.getElementById('hiddenX');
+    const svg = document.getElementById('graph');
+    const scale = 40; // расстояние между метками = 40px
+
 
     function checkX() {
         const selectedButton = xButtons.querySelector('.x-button.selected');
@@ -409,7 +412,7 @@
     });
 
 
-    clearButton.addEventListener('click', function () {
+    clearButton.addEventListener('click', function (event) {
         const resultsBody = document.getElementById("resultsBody");
         if (confirm("Вы уверены, что хотите очистить таблицу?")){
             resultsBody.innerHTML = '';
@@ -417,11 +420,21 @@
         }
     });
 
+    svg.addEventListener('click', function (event){
+       const centerX = svg.clientWidth/2;
+       const centerY = svg.clientHeight/2;
+       const x = event.clientX - svg.getBoundingClientRect().x - centerX;
+       const y = centerY - (event.clientY - svg.getBoundingClientRect().y);
+       const r = parseFloat(rInput.value);
+       if (!isNaN(r)) {
+           console.log(x * r / (2 * scale), y * r / (2 * scale), r);
+       } else {
+           toastr.error('Невозможно определить координаты точки, так как не введен R')
+       }
+    });
     function drawGraph(pointX, pointY, R) {
-        const svg = document.getElementById("graph");
         svg.innerHTML = '';  // очистка SVG
 
-        const scale = 40; // расстояние между метками = 40px
         const centerX = svg.clientWidth/2;
         const centerY = svg.clientHeight/2;
         function createLine(x1,y1,x2,y2,stroke="black") {
