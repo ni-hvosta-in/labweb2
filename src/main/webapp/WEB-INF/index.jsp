@@ -258,6 +258,7 @@
     const clearButton = document.getElementById('clearButton');
     const xHidden = document.getElementById('hiddenX');
     const svg = document.getElementById('graph');
+    const resultsBody = document.getElementById('resultsBody');
     const scale = 40; // расстояние между метками = 40px
 
 
@@ -343,6 +344,35 @@
             }
         });
     });
+
+    function addToTable (x, y, r, isHit, now, elapsedTime){
+        let newRow;
+        if (isHit){
+            newRow = `
+                                <tr>
+                                    <td>\${x}</td>
+                                    <td>\${y}</td>
+                                    <td>\${r}</td>
+                                    <td>Попал✅</td>
+                                    <td>\${now}</td>
+                                    <td>\${elapsedTime} μs</td>
+                                </tr>
+                            `;
+        } else {
+            newRow = `
+                                <tr>
+                                    <td>\${x}</td>
+                                    <td>\${y}</td>
+                                    <td>\${r}</td>
+                                    <td>Промазал❌</td>
+                                    <td>\${now}</td>
+                                    <td>\${elapsedTime} μs</td>
+                                </tr>
+                            `;
+        }
+
+        resultsBody.innerHTML = newRow + resultsBody.innerHTML;
+    }
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         const formData = new FormData(form);
@@ -364,39 +394,13 @@
                     const x = formData.get('x');
                     const y = formData.get('y');
                     const r = formData.get('r');
-                    const answer = data.hit;
-                    const workTime = data.elapsedTime;
+                    const isHit = data.hit;
                     const now = data.now;
-                    const resultsBody = document.getElementById('resultsBody');
-                    const svg = document.getElementById("graph");
+                    const elapsedTime = data.elapsedTime;
 
+                    addToTable(x, y, r, isHit, now, elapsedTime);
                     drawGraph(parseFloat(x), parseFloat(y), parseFloat(r));
-                    let newRow;
-                    if (answer){
-                        newRow = `
-                                <tr>
-                                    <td>\${x}</td>
-                                    <td>\${y}</td>
-                                    <td>\${r}</td>
-                                    <td>Попал✅</td>
-                                    <td>\${now}</td>
-                                    <td>\${workTime} μs</td>
-                                </tr>
-                            `;
-                    } else {
-                        newRow = `
-                                <tr>
-                                    <td>\${x}</td>
-                                    <td>\${y}</td>
-                                    <td>\${r}</td>
-                                    <td>Промазал❌</td>
-                                    <td>\${now}</td>
-                                    <td>\${workTime} μs</td>
-                                </tr>
-                            `;
-                    }
 
-                    resultsBody.innerHTML = newRow + resultsBody.innerHTML;
 
                     console.log("сохранил таблицу");
                 },
