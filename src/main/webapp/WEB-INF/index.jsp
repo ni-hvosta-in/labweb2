@@ -427,16 +427,48 @@
     svg.addEventListener('click', function (event){
        const centerX = svg.clientWidth/2;
        const centerY = svg.clientHeight/2;
-       const x = event.clientX - svg.getBoundingClientRect().x - centerX;
-       const y = centerY - (event.clientY - svg.getBoundingClientRect().y);
+       let x = event.clientX - svg.getBoundingClientRect().x - centerX;
+       let y = centerY - (event.clientY - svg.getBoundingClientRect().y);
        const r = parseFloat(rInput.value);
        if (!isNaN(r)) {
            console.log(x * r / (2 * scale), y * r / (2 * scale), r);
+           x = Math.round((x * r / (2 * scale)) * 100) / 100;
+           y = Math.round((y * r / (2 * scale)) * 100) / 100;
+            $.ajax({
+                url: window.location.href,
+                type: 'GET',
+                data: {x, y, r},
+                success: function(response) {
 
+                    toastr.success('Данные успешно отправлены!');
+
+                    console.log("Успешный ответ:", response);
+
+
+                    let data = response;
+                    const x = data.x;
+                    const y = data.y;
+                    const r = data.r;
+                    const isHit = data.hit;
+                    const now = data.now;
+                    const elapsedTime = data.elapsedTime;
+
+                    addToTable(x, y, r, isHit, now, elapsedTime);
+                    drawGraph(parseFloat(x), parseFloat(y), parseFloat(r));
+
+
+                    console.log("сохранил таблицу");
+                },
+                error: function(xhr, status, error) {
+                    console.log("Ошибка:", error);
+                    toastr.error('Ошибка при отправке данных.');
+                }
+            })
        } else {
            toastr.error('Невозможно определить координаты точки, так как не введен R')
        }
     });
+
     function drawGraph(pointX, pointY, R) {
         svg.innerHTML = '';  // очистка SVG
 

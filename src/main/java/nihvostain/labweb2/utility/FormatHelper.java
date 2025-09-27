@@ -5,6 +5,6 @@ public class FormatHelper {
         if (d == (int)d ){
             return String.valueOf((int)d);
         }
-        return String.valueOf(d);
+        return String.valueOf(Math.round(d * 100) / 100.0);
     }
 }

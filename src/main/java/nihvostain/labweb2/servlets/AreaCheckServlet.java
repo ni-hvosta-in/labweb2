@@ -49,6 +49,7 @@ public class AreaCheckServlet extends HttpServlet {
             System.out.println(points);
             out.print(point);
         } else {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             out.print(JSONResponse.BAD.getResponse().formatted(data));
         }
         out.flush();
