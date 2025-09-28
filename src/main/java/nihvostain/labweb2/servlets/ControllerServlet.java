@@ -30,6 +30,11 @@ public class ControllerServlet extends HttpServlet {
         ServletContext context = getServletContext();
         ArrayList<Point> points = (ArrayList<Point>) context.getAttribute("points");
 
+        if (points == null) {
+            points = new ArrayList<>();
+            context.setAttribute("points", points);
+        }
+
         if (request.getQueryString() != null) {
             HashMap<String, String> data = Checker.parse(request.getQueryString());
             if (data.keySet().equals(keys)) {
@@ -38,17 +43,15 @@ public class ControllerServlet extends HttpServlet {
                 rd.forward(request, response);
             } else {
                String action =  data.get("action");
-               if (action.equals("clear")) {
+               if (action != null && action.equals("clear")) {
                    points.clear();
                    response.setStatus(HttpServletResponse.SC_OK);
+               } else {
+                   RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/index.jsp");
+                   rd.forward(request, response);
                }
             }
         } else {
-
-            if (points == null) {
-                points = new ArrayList<>();
-                context.setAttribute("points", points);
-            }
             RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/index.jsp");
             rd.forward(request, response);
         }
