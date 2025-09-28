@@ -25,7 +25,10 @@ public class ControllerServlet extends HttpServlet {
         System.out.println("Method : " + request.getMethod());
         System.out.println("URL: " + request.getRequestURL());
         System.out.println("Query String: " + request.getQueryString());
+
         long startTime = System.nanoTime();
+        ServletContext context = getServletContext();
+        ArrayList<Point> points = (ArrayList<Point>) context.getAttribute("points");
 
         if (request.getQueryString() != null) {
             HashMap<String, String> data = Checker.parse(request.getQueryString());
@@ -33,10 +36,15 @@ public class ControllerServlet extends HttpServlet {
                 request.setAttribute("startTime", startTime);
                 RequestDispatcher rd = request.getRequestDispatcher("/areaCheck");
                 rd.forward(request, response);
+            } else {
+               String action =  data.get("action");
+               if (action.equals("clear")) {
+                   points.clear();
+                   response.setStatus(HttpServletResponse.SC_OK);
+               }
             }
         } else {
-            ServletContext context = getServletContext();
-            ArrayList<Point> points = (ArrayList<Point>) context.getAttribute("points");
+
             if (points == null) {
                 points = new ArrayList<>();
                 context.setAttribute("points", points);

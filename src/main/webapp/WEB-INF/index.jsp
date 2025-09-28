@@ -419,8 +419,19 @@
     clearButton.addEventListener('click', function (event) {
         const resultsBody = document.getElementById("resultsBody");
         if (confirm("Вы уверены, что хотите очистить таблицу?")){
-            resultsBody.innerHTML = '';
-            console.log("очистил");
+            $.ajax({
+               url: window.location.href,
+               method: 'GET',
+               data: {action: 'clear'},
+               success: function (response) {
+                   resultsBody.innerHTML = '';
+                   console.log("очистил");
+               },
+               error: function(xhr, status, error) {
+                   console.log("Ошибка:", error);
+                   toastr.error('Невозможно очистить таблицу');
+               }
+            });
         }
     });
 
