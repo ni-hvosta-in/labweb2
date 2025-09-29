@@ -218,7 +218,11 @@
         <tbody id="resultsBody">
             <%
                 ArrayList<Point> points =  (ArrayList<Point>) application.getAttribute("points");
-
+            %>
+            <script>
+                const initialPoints = [];
+            </script>
+            <%
                 for (int i = points.size()-1; i >= 0; i--){
                     Point p = points.get(i);
                     String isHit = "";
@@ -236,6 +240,14 @@
                 <td><%=p.getNow()%></td>
                 <td><%=p.getElapsedTime() + " μs"%></td>
             </tr>
+
+            <script>
+                initialPoints.push({
+                    x: <%=p.getX()%>,
+                    y: <%=p.getY()%>,
+                    r: <%=p.getR()%>
+                });
+            </script>
             <% }%>
 
         </tbody>
@@ -306,6 +318,9 @@
     document.addEventListener('DOMContentLoaded', function() {
         console.log("нарисовал график при загрузке");
         drawGraph();
+        initialPoints.forEach(point => {
+           drawPoint(point.x, point.y, point.r);
+        });
     });
 
 
@@ -399,7 +414,7 @@
                     const elapsedTime = data.elapsedTime;
 
                     addToTable(x, y, r, isHit, now, elapsedTime);
-                    drawGraph(parseFloat(x), parseFloat(y), parseFloat(r));
+                    drawPoint(parseFloat(x), parseFloat(y), parseFloat(r));
 
 
                     console.log("сохранил таблицу");
@@ -425,7 +440,6 @@
                data: {action: 'clear'},
                success: function (response) {
                    resultsBody.innerHTML = '';
-                   points.length = 0;
                    drawGraph();
                    console.log("очистил");
                },
@@ -467,7 +481,7 @@
                     const elapsedTime = data.elapsedTime;
 
                     addToTable(x, y, r, isHit, now, elapsedTime);
-                    drawGraph(parseFloat(x), parseFloat(y), parseFloat(r));
+                    drawPoint(parseFloat(x), parseFloat(y), parseFloat(r));
 
 
                     console.log("сохранил таблицу");
@@ -482,7 +496,7 @@
        }
     });
 
-    function drawGraph(pointX, pointY, R) {
+    function drawGraph() {
         svg.innerHTML = '';
 
         const centerX = svg.clientWidth/2;
@@ -541,18 +555,21 @@
         arc.setAttribute("stroke","blue");
         svg.appendChild(arc);
 
-        if(pointX !== undefined && pointY !== undefined && R !== undefined) {
+    }
 
-            const point = document.createElementNS("http://www.w3.org/2000/svg","circle");
-            point.setAttribute("cx", 2* pointX * scale/R  + centerX);
-            point.setAttribute("cy", - 2* pointY * scale/R + centerY);
-            point.setAttribute("r", 3);
-            point.setAttribute("fill", "red");
-            points.push(point);
-            points.forEach(point => {
-               svg.append(point)
-            });
-        }
+    function drawPoint(pointX, pointY, R){
+
+        const centerX = svg.clientWidth/2;
+        const centerY = svg.clientHeight/2;
+        const point = document.createElementNS("http://www.w3.org/2000/svg","circle");
+
+        point.setAttribute("cx", 2* pointX * scale/R  + centerX);
+        point.setAttribute("cy", - 2* pointY * scale/R + centerY);
+        point.setAttribute("r", 3);
+        point.setAttribute("fill", "red");
+        svg.append(point)
+
+
     }
 </script>
 </body>
