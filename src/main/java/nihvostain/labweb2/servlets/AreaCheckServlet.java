@@ -27,13 +27,11 @@ public class AreaCheckServlet extends HttpServlet {
 
         data = Checker.parse(request.getQueryString());
         Checker checker = new Checker(data);
-        response.setContentType("application/json");
-        PrintWriter out = response.getWriter();
 
         ServletContext context = getServletContext();
+        PrintWriter out = response.getWriter();
 
         if (checker.isValid() ) {
-            response.setStatus(HttpServletResponse.SC_OK);
 
             long elapsedTime;
             Object attr = request.getAttribute("startTime");
@@ -51,8 +49,15 @@ public class AreaCheckServlet extends HttpServlet {
             }
             Point point = new Point(checker.getX(), checker.getY(), checker.getR(), checker.inZone(), elapsedTime / 1000);
             points.add(point);
-            System.out.println(points);
-            out.print(point);
+
+            if (request.getParameter("res") != null) {
+                request.getRequestDispatcher("/WEB-INF/result.jsp").forward(request, response);
+            } else {
+                response.setStatus(HttpServletResponse.SC_OK);
+                response.setContentType("application/json");
+                System.out.println(points);
+                out.print(point);
+            }
         } else {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             out.print(JSONResponse.BAD.getResponse().formatted(data));
