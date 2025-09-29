@@ -14,7 +14,7 @@ import nihvostain.labweb2.utility.Point;
 
 public class ControllerServlet extends HttpServlet {
     private String message;
-    private final Set<String> keys = Set.of("r", "x", "y");
+    private final Set<String> mandatoryKeys = Set.of("r", "x", "y");
     public void init() {
         message = "Hello World!";
     }
@@ -37,8 +37,9 @@ public class ControllerServlet extends HttpServlet {
 
         if (request.getQueryString() != null) {
             HashMap<String, String> data = Checker.parse(request.getQueryString());
-            if (data.keySet().equals(keys)) {
+            if (data.keySet().containsAll(mandatoryKeys)) {
                 request.setAttribute("startTime", startTime);
+                request.setAttribute("forward", true);
                 RequestDispatcher rd = request.getRequestDispatcher("/areaCheck");
                 rd.forward(request, response);
             } else {

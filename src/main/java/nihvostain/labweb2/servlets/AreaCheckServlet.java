@@ -20,44 +20,45 @@ public class AreaCheckServlet extends HttpServlet {
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 
-        String referer = request.getHeader("Referer");
-        if (referer == null) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Напрямую нельзя");
-        } else {
-            data = Checker.parse(request.getQueryString());
-            Checker checker = new Checker(data);
-            response.setContentType("application/json");
-            PrintWriter out = response.getWriter();
-
-            ServletContext context = getServletContext();
-
-            if (checker.isValid()) {
-                response.setStatus(HttpServletResponse.SC_OK);
-
-                long elapsedTime;
-                Object attr = request.getAttribute("startTime");
-                if (attr instanceof Long) {
-                    long start = (Long) attr;
-                    elapsedTime = System.nanoTime() - start;
-                } else {
-                    elapsedTime = -1;
-                }
-
-                ArrayList<Point> points = (ArrayList<Point>) context.getAttribute("points");
-                if (points == null) {
-                    points = new ArrayList<>();
-                    context.setAttribute("points", points);
-                }
-                Point point = new Point(checker.getX(), checker.getY(), checker.getR(), checker.inZone(), elapsedTime / 1000);
-                points.add(point);
-                System.out.println(points);
-                out.print(point);
-            } else {
-                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-                out.print(JSONResponse.BAD.getResponse().formatted(data));
-            }
-            out.flush();
+        if (request.getAttribute("forward") == null) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Прямой доступ к /areaCheck запрещен");
+            return;
         }
+
+        data = Checker.parse(request.getQueryString());
+        Checker checker = new Checker(data);
+        response.setContentType("application/json");
+        PrintWriter out = response.getWriter();
+
+        ServletContext context = getServletContext();
+
+        if (checker.isValid() ) {
+            response.setStatus(HttpServletResponse.SC_OK);
+
+            long elapsedTime;
+            Object attr = request.getAttribute("startTime");
+            if (attr instanceof Long) {
+                long start = (Long) attr;
+                elapsedTime = System.nanoTime() - start;
+            } else {
+                elapsedTime = -1;
+            }
+
+            ArrayList<Point> points = (ArrayList<Point>) context.getAttribute("points");
+            if (points == null) {
+                points = new ArrayList<>();
+                context.setAttribute("points", points);
+            }
+            Point point = new Point(checker.getX(), checker.getY(), checker.getR(), checker.inZone(), elapsedTime / 1000);
+            points.add(point);
+            System.out.println(points);
+            out.print(point);
+        } else {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JSONResponse.BAD.getResponse().formatted(data));
+        }
+        out.flush();
+
     }
 
     public void destroy() {
