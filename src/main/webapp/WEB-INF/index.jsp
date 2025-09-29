@@ -260,7 +260,7 @@
     const svg = document.getElementById('graph');
     const resultsBody = document.getElementById('resultsBody');
     const scale = 40; // расстояние между метками = 40px
-
+    const points = [];
 
     function checkX() {
         const selectedButton = xButtons.querySelector('.x-button.selected');
@@ -305,7 +305,7 @@
 
     document.addEventListener('DOMContentLoaded', function() {
         console.log("нарисовал график при загрузке");
-        drawGraph(3);
+        drawGraph();
     });
 
 
@@ -425,6 +425,8 @@
                data: {action: 'clear'},
                success: function (response) {
                    resultsBody.innerHTML = '';
+                   points.length = 0;
+                   drawGraph();
                    console.log("очистил");
                },
                error: function(xhr, status, error) {
@@ -481,7 +483,7 @@
     });
 
     function drawGraph(pointX, pointY, R) {
-        svg.innerHTML = '';  // очистка SVG
+        svg.innerHTML = '';
 
         const centerX = svg.clientWidth/2;
         const centerY = svg.clientHeight/2;
@@ -540,12 +542,16 @@
         svg.appendChild(arc);
 
         if(pointX !== undefined && pointY !== undefined && R !== undefined) {
+
             const point = document.createElementNS("http://www.w3.org/2000/svg","circle");
             point.setAttribute("cx", 2* pointX * scale/R  + centerX);
             point.setAttribute("cy", - 2* pointY * scale/R + centerY);
             point.setAttribute("r", 3);
             point.setAttribute("fill", "red");
-            svg.appendChild(point);
+            points.push(point);
+            points.forEach(point => {
+               svg.append(point)
+            });
         }
     }
 </script>
